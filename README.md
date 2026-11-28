@@ -1,5 +1,10 @@
 # Physics or memorized geography? Attributing NeuralGCM's spatial-generalization failure
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/abu2556/neuralgcm-geography-attribution/blob/main/notebooks/neuralgcm_invariance_v3.ipynb)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Author:** Md Abu basir Mojumder · November 2026 · preliminary research
+
 NeuralGCM, a hybrid physics–ML weather model, fails the planet-rotation and planet-mirroring tests of
 Höver et al. (2026). This repository shows that the failure comes from **two learned parameter sets that
 are fixed to Earth's real geography**: the learned orography correction, which is used by the encoder
@@ -70,6 +75,17 @@ Open `notebooks/neuralgcm_invariance_v3.ipynb` in Google Colab with a GPU runtim
 - Only one configuration was tested (2.8° deterministic), on 7 dates in a single year (2020).
 - The mirror-test geostrophic RMS spread (±25 m/s) comes from imbalance flares on 15 May and 15 Nov 2020; the median is stable (26 ± 1 m/s).
 - Errors are measured against the model's own forecast: the test measures consistency, not skill.
+
+## Data and licences
+- **Code:** MIT ([LICENSE](LICENSE)).
+- **ERA5:** read from ARCO-ERA5 on Google Cloud. Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
+  - Hersbach, H. et al. (2020). The ERA5 global reanalysis. *Q. J. R. Meteorol. Soc.* 146, 1999–2049. doi:10.1002/qj.3803
+- **NeuralGCM checkpoints:** distributed by Google under CC BY-SA 4.0 ([checkpoints page](https://neuralgcm.readthedocs.io/en/stable/checkpoints.html)). They are loaded at run time and are not redistributed here.
+
+## How to cite
+Use GitHub's **"Cite this repository"** button (from `CITATION.cff`), or:
+
+> Mojumder, M. A. B. (2026). *Physics or memorized geography? Attributing NeuralGCM's spatial-generalization failure* (v0.1.0) [Code and results]. https://github.com/abu2556/neuralgcm-geography-attribution
 
 ## References
 - Höver, M., Klöwer, M., Schroeder de Witt, C., Christensen, H. M. (2026). Spatial Generalization Tests for Machine Learning-based Weather Models to Assess Physical Consistency. arXiv:2607.20716.

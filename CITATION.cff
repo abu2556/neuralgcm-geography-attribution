@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Physics or memorized geography? Attributing NeuralGCM's spatial-generalization failure"
+type: software
+authors:
+  - family-names: "Mojumder"
+    given-names: "Md Abu basir"
+version: "0.1.0"
+date-released: "2026-11-28"
+license: MIT
+repository-code: "https://github.com/abu2556/neuralgcm-geography-attribution"
+abstract: >-
+  NeuralGCM fails the planet-rotation and planet-mirroring spatial-generalization
+  tests of Höver et al. (2026). Forward 10-day integrations of NeuralGCM 2.8°
+  over 7 initial dates in 2020 show that the failure comes from two learned,
+  geography-fixed parameter sets: the learned orography correction (encoder and
+  dynamical core) and the learned positional features. Transforming both with
+  the planet reduces the 240-h Z500 generalization error from 10.8x to 0.01x the
+  forecast error; the learned orography alone accounts for 85% of it. Mismatched
+  geography also makes forecasts geostrophically unbalanced.
+keywords:
+  - NeuralGCM
+  - machine-learning weather prediction
+  - spatial generalization
+  - physical consistency
+  - geostrophic balance
+  - hybrid model
+references:
+  - type: article
+    title: "Spatial Generalization Tests for Machine Learning-based Weather Models to Assess Physical Consistency"
+    authors:
+      - family-names: "Höver"
+        given-names: "Maren"
+      - family-names: "Klöwer"
+        given-names: "Milan"
+      - family-names: "Schroeder de Witt"
+        given-names: "Christian"
+      - family-names: "Christensen"
+        given-names: "Hannah M."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2607.20716"
