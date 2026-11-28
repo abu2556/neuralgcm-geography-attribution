@@ -38,6 +38,11 @@ forecast to within 1% of forecast error.
 ![Error and imbalance vs lead time](figures/fig_leadtime.png)
 ![Where the residual and the imbalance sit](figures/fig_checks_maps.png)
 
+**Where the geography is hidden.** At t = 0 the error appears on each real mountain range and on its transformed "ghost" copy (first figure, 2020-02-14). The learned orography corrections that cause most of it sit on the same high terrain, in both the encoder and the dynamical core (second figure).
+
+![Ghost continents at t = 0](figures/fig_ghost_t0.png)
+![Learned orography corrections](figures/fig_learned_orography.png)
+
 ## Reproduce
 
 Open `notebooks/neuralgcm_invariance_v3.ipynb` in Google Colab with a GPU runtime (a T4 is enough), then choose *Run all*.
@@ -60,7 +65,7 @@ Open `notebooks/neuralgcm_invariance_v3.ipynb` in Google Colab with a GPU runtim
 
 `results/` holds the CSVs from these runs. `figures/` holds the PNGs.
 - `fig_leadtime.png` is redrawn from `results/robustness_by_date.csv` by `scripts/make_leadtime.py`.
-- `fig_ghost_t0.png` and `fig_learned_orography.png` come from sections D1 and D5 of the v3 notebook. Add them once those sections are run.
+- `fig_ghost_t0.png` comes from notebook section D1, and `fig_learned_orography.png` from D5.
 
 ## Method notes
 - **Transforms are applied on the model grid**, where they are exact (a double transform returns the input exactly). They cover the atmosphere, SST, sea ice, surface geopotential and land–sea mask.
