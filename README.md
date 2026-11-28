@@ -25,7 +25,13 @@ forecast to within 1% of forecast error.
 1. **Rotation:** transforming both learned parameter sets removes 99.9% of the error. The rest of the model is rotation-equivariant.
 2. **The learned orography correction dominates:** transforming it alone removes 85% of the 240 h Z500 error and about two thirds of the geostrophic imbalance.
 3. **Mirroring:** an error of about one forecast error remains even with both sets transformed. Shifting the season by 181–185 days does not change it, so it comes from the learned networks. That forecast is wrong but balanced.
-4. **Mismatched geography:** the forecast is wrong *and* unbalanced, and the imbalance does not relax over 10 days.
+4. **Mismatched geography:** the forecast is wrong *and* unbalanced. The imbalance stays near its t = 0 level for 10 days.
+   - In 4 of 14 Höver-test runs it flares to 1.4–2.9× that level for 1–3 days.
+   - No flare occurs once the learned orography is transformed (0 of 28 runs).
+
+![Attribution at 240 h](figures/fig_attribution_robustness.png)
+![Error and imbalance vs lead time](figures/fig_leadtime.png)
+![Where the residual and the imbalance sit](figures/fig_checks_maps.png)
 
 ## Reproduce
 
@@ -47,7 +53,9 @@ Open `notebooks/neuralgcm_invariance_v3.ipynb` in Google Colab with a GPU runtim
 | D6 | Robustness across 7 initial dates. Writes `robustness_by_date.csv`, `robustness_summary.csv` and `fig_attribution_robustness.png` |
 | D7 | Robust balance statistics, outlier date, residual maps. Writes `geostrophic_robust_by_date.csv` and `fig_checks_maps.png` |
 
-Copy the CSVs from Drive into `results/` and the PNGs into `figures/`.
+`results/` holds the CSVs from these runs. `figures/` holds the PNGs.
+- `fig_leadtime.png` is redrawn from `results/robustness_by_date.csv` by `scripts/make_leadtime.py`.
+- `fig_ghost_t0.png` and `fig_learned_orography.png` come from sections D1 and D5 of the v3 notebook. Add them once those sections are run.
 
 ## Method notes
 - **Transforms are applied on the model grid**, where they are exact (a double transform returns the input exactly). They cover the atmosphere, SST, sea ice, surface geopotential and land–sea mask.
@@ -60,7 +68,7 @@ Copy the CSVs from Drive into `results/` and the PNGs into `figures/`.
 
 ## Limitations
 - Only one configuration was tested (2.8° deterministic), on 7 dates in a single year (2020).
-- The mirror-test geostrophic RMS spread (±25 m/s) comes from a tail on 15 May 2020; the median is stable (26 ± 1 m/s).
+- The mirror-test geostrophic RMS spread (±25 m/s) comes from imbalance flares on 15 May and 15 Nov 2020; the median is stable (26 ± 1 m/s).
 - Errors are measured against the model's own forecast: the test measures consistency, not skill.
 
 ## References
