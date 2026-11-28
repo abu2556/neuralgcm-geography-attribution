@@ -1,0 +1,7 @@
+# Tested on Google Colab (Python 3.13, GPU runtime). JAX with CUDA is preinstalled on Colab; do not reinstall it.
+neuralgcm
+gcsfs
+xarray
+numpy
+pandas
+matplotlib

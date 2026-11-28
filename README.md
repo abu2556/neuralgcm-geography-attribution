@@ -1,0 +1,70 @@
+# Physics or memorized geography? Attributing NeuralGCM's spatial-generalization failure
+
+NeuralGCM, a hybrid physics–ML weather model, fails the planet-rotation and planet-mirroring tests of
+Höver et al. (2026). This repository shows that the failure comes from **two learned parameter sets that
+are fixed to Earth's real geography**: the learned orography correction, which is used by the encoder
+and by the dynamical core, and the learned positional features, used by the encoder, decoder and physics.
+If both are transformed together with the planet, NeuralGCM's rotated 10-day forecast matches its normal
+forecast to within 1% of forecast error.
+
+## Key result (NeuralGCM 2.8° deterministic, 240 h, mean over 7 initial dates in 2020)
+
+| Test | Arm | Z500 gen. error ÷ forecast error | T850 gen. error ÷ forecast error | Excess \|V − Vg\| median (m/s) |
+|---|---|---|---|---|
+| Rotate 180° | H (Höver test) | 10.8 | 1.51 | 21.3 |
+| Rotate 180° | H + learned orography | 1.58 | 1.12 | 7.7 |
+| Rotate 180° | H + learned orography + positional features | **0.010** | **0.012** | **0.0** |
+| Mirror N–S | H (Höver test) | 11.6 | 1.64 | 26.1 |
+| Mirror N–S | H + learned orography | 1.67 | 1.17 | 8.9 |
+| Mirror N–S | H + learned orography + positional features | 0.97 | 0.93 | 0.8 |
+
+- **Generalization error:** RMSE between the reverted transformed forecast and the normal forecast, area-weighted, with below-ground points masked. It is divided by the normal forecast's error against ERA5 (Z500 781 m²/s², T850 3.38 K).
+- **Excess |V − Vg|:** the geostrophic wind error at 500 hPa, for |lat| > 20°, relative to the normal forecast.
+
+**Findings**
+1. **Rotation:** transforming both learned parameter sets removes 99.9% of the error. The rest of the model is rotation-equivariant.
+2. **The learned orography correction dominates:** transforming it alone removes 85% of the 240 h Z500 error and about two thirds of the geostrophic imbalance.
+3. **Mirroring:** an error of about one forecast error remains even with both sets transformed. Shifting the season by 181–185 days does not change it, so it comes from the learned networks. That forecast is wrong but balanced.
+4. **Mismatched geography:** the forecast is wrong *and* unbalanced, and the imbalance does not relax over 10 days.
+
+## Reproduce
+
+Open `notebooks/neuralgcm_invariance_v3.ipynb` in Google Colab with a GPU runtime (a T4 is enough), then choose *Run all*.
+
+- Every forecast is cached to Google Drive (`MyDrive/ngcm_invariance/`), so if the runtime resets, run the notebook again from the top.
+- A first full run takes about 2 hours, mostly D6. Each 10-day forecast takes about 95 s on a T4.
+- All data is read anonymously from public buckets. No Google Cloud project or billing is needed:
+  - the NeuralGCM checkpoint `gs://neuralgcm/models/v1/deterministic_2_8_deg.pkl`;
+  - ARCO-ERA5 `gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3`.
+
+| Notebook section | What it does |
+|---|---|
+| G1–G5 | Gate tests: the model runs, static fields are found and used, transforms are exact, init time drives insolation |
+| D1 | Maps of the t = 0 error ("ghost continents") |
+| D3 | Chaos control. Not used in the conclusions: re-encoding a decoded state is unstable at t = 0 |
+| D4 | Attribution arms for one date |
+| D5 | Maps of the learned orography, season-shift sweep, geostrophic imbalance per arm |
+| D6 | Robustness across 7 initial dates. Writes `robustness_by_date.csv`, `robustness_summary.csv` and `fig_attribution_robustness.png` |
+| D7 | Robust balance statistics, outlier date, residual maps. Writes `geostrophic_robust_by_date.csv` and `fig_checks_maps.png` |
+
+Copy the CSVs from Drive into `results/` and the PNGs into `figures/`.
+
+## Method notes
+- **Transforms are applied on the model grid**, where they are exact (a double transform returns the input exactly). They cover the atmosphere, SST, sea ice, surface geopotential and land–sea mask.
+  - Rotation: shift the init time by −12 h.
+  - Mirroring: v → −v and shift the init time by +183 days.
+- **Test arm vs attribution arms:** the Höver test arm leaves all learned parameters untouched. The attribution arms also transform learned parameters; they are diagnostics, not a weaker version of the test.
+  - The learned orography is stored as spectral coefficients. It is transformed with the sign rule (−1)^m for rotation and (−1)^(l+m) for mirroring.
+  - That rule is validated against the real orography before use.
+- **Coordinates:** ERA5 regridded to the model grid and NeuralGCM output differ in latitude labels by float round-off. Both are snapped to one set of coordinates.
+
+## Limitations
+- Only one configuration was tested (2.8° deterministic), on 7 dates in a single year (2020).
+- The mirror-test geostrophic RMS spread (±25 m/s) comes from a tail on 15 May 2020; the median is stable (26 ± 1 m/s).
+- Errors are measured against the model's own forecast: the test measures consistency, not skill.
+
+## References
+- Höver, M., Klöwer, M., Schroeder de Witt, C., Christensen, H. M. (2026). Spatial Generalization Tests for Machine Learning-based Weather Models to Assess Physical Consistency. arXiv:2607.20716.
+- Kasteleyn, E. et al. (2026). PhysMetrics.Weather: An Evaluation Framework for Physical Consistency in ML Weather Models. arXiv:2606.10642.
+- Kochkov, D. et al. Neural General Circulation Models for Weather and Climate. arXiv:2311.07222.
+- NeuralGCM GitHub issue #8, on the learned orography as a correction to the filtered orography: https://github.com/google-research/neuralgcm/issues/8
