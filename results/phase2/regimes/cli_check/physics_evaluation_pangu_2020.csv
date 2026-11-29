@@ -1,0 +1,13 @@
+date,lead_time_hours,metric_name,model_value,ref_value,n_levels,sp_method,ensemble_member
+2020-01-15T00:00:00,12,dry_mass_drift_pct_per_day,-0.011022368520759525,,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,effective_resolution_km,265.1004873645109,,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,geostrophic_rmse,5.989760875701904,4.724537372589111,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,hydrostatic_rmse,209.97070671028968,223.05630936983457,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,lapse_rate_w1_nh_mid,0.022986370138052763,,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,lapse_rate_w1_sh_mid,0.018166847833620197,,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,lapse_rate_w1_tropics,0.010614461183863333,,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,small_scale_ratio,0.16651270101043633,,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,spectral_divergence,0.663689888990137,,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,spectral_residual,1.5324848311778738,,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,total_energy_drift_pct_per_day,0.009275941490083442,,13,hypsometric_msl_standard_atm,0
+2020-01-15T00:00:00,12,water_mass_drift_pct_per_day,-0.11583919911083776,,13,hypsometric_msl_standard_atm,0

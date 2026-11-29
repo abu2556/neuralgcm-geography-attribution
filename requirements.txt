@@ -5,3 +5,4 @@ xarray
 numpy
 pandas
 matplotlib
+# Phase 2 extras (install inside the notebooks): weathernext (GraphCast, separate runtime), physmetrics-weather @ git commit 3203f27, scipy
