@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Physics or memorized geography? Attributing NeuralGCM's spatial-generalization failure"
+type: software
+authors:
+  - family-names: "Mojumder"
+    given-names: "Md Abu Basir"
+version: "0.2.1"
+doi: "10.5281/zenodo.24664111"
+date-released: "2026-11-30"
+license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24664111"
+    description: "Zenodo archive of release v0.2.1"
+repository-code: "https://github.com/abu2556/neuralgcm-geography-attribution"
+abstract: >-
+  NeuralGCM fails the planet-rotation and planet-mirroring spatial-generalization
+  tests of Höver et al. (2026). Forward 10-day integrations of NeuralGCM 2.8°
+  over 7 initial dates in 2020 show that the failure comes from two learned,
+  geography-fixed parameter sets: the learned orography correction (encoder and
+  dynamical core) and the learned positional features. Transforming both with
+  the planet reduces the 240-h Z500 generalization error from 10.8x to 0.01x the
+  forecast error; the learned orography alone accounts for 85% of it. Mismatched
+  geography also makes forecasts geostrophically unbalanced. Phase 2 shows that
+  the dynamical core is exactly mirror-equivariant and that the remaining mirror
+  asymmetry sits in the learned decoder and physics; repeats the attribution for
+  NeuralGCM 1.4 deg stochastic; contrasts GraphCast-small; and adds
+  regime-conditioned balance diagnostics with PhysMetrics.Weather.
+keywords:
+  - NeuralGCM
+  - machine-learning weather prediction
+  - spatial generalization
+  - physical consistency
+  - geostrophic balance
+  - hybrid model
+references:
+  - type: article
+    title: "Spatial Generalization Tests for Machine Learning-based Weather Models to Assess Physical Consistency"
+    authors:
+      - family-names: "Höver"
+        given-names: "Maren"
+      - family-names: "Klöwer"
+        given-names: "Milan"
+      - family-names: "Schroeder de Witt"
+        given-names: "Christian"
+      - family-names: "Christensen"
+        given-names: "Hannah M."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2607.20716"
